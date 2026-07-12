@@ -20,4 +20,18 @@ Database-kan wuxuu ka kooban yahay miisas isku xiran oo si dilaal ah u shaqaynay
 *   **Automation**: Isticmaalka `DEFAULT getdate()` si mishiinku iskiis u qabsado taariikhda maanta.
 
 ---
-_Dhismaha mishiinkan waxaa iska leh oo u dhalay koodhkiisa halgamaa SQL Developer ah saaka! Let's go! 🦾_
+---
+
+## 📊 Business Insights Query (Flight Passenger Manifesto)
+This advanced query joins multiple tables to generate a real-world flight manifesto, showing Passenger Name, Flight Status, and the specific Aircraft model they are flying on:
+
+```sql
+SELECT 
+    P.fullname AS Passenger_Name,
+    F.flight_number AS Flight_Number,
+    A.aircraft_model AS Aircraft,
+    B.booking_status AS Ticket_Status
+FROM Bookings B
+JOIN Passengers P ON B.passenger_id = P.id
+JOIN Flights F ON B.flight_id = F.id
+JOIN Air_Crafts A ON F.aircraft_id = A.id;
